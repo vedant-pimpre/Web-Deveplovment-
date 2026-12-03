@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Account</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #eef2f1;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: 340px;
+      padding: 28px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #1f3d36;
+    }
+
+    .balance-box {
+      padding: 16px;
+      text-align: center;
+      background-color: #f3f8f6;
+      border-radius: 8px;
+    }
+
+    .balance-box p {
+      font-size: 14px;
+      color: #444;
+    }
+
+    .balance-box h2 {
+      margin-top: 6px;
+      font-size: 32px;
+      color: #1f3d36;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 6px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #c8d1ce;
+      border-radius: 8px;
+    }
+
+    input:focus {
+      outline: 2px solid #2f9e6e;
+      border-color: #2f9e6e;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .deposit { background-color: #2f9e6e; }
+    .deposit:hover { background-color: #278a5e; }
+
+    .withdraw { background-color: #d9534f; }
+    .withdraw:hover { background-color: #c0392b; }
+
+    #message {
+      margin-top: 16px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    /* Message colors (added by JavaScript) */
+    .success { color: #2f9e6e; }
+    .error   { color: #c0392b; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Bank Account</h1>
+
+    <!-- Current balance -->
+    <div class="balance-box">
+      <p>Current Balance</p>
+      <h2>₹<span id="balance">0.00</span></h2>
+    </div>
+
+    <label for="amount">Amount</label>
+    <input type="number" id="amount" placeholder="e.g. 500" min="0">
+
+    <div class="buttons">
+      <button class="deposit" onclick="deposit()">Deposit</button>
+      <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <!-- Messages (success or error) appear here -->
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // The account balance starts at 0
+    let balance = 0;
+
+    // Get the elements from the page
+    const balanceDisplay = document.getElementById("balance");
+    const amountInput = document.getElementById("amount");
+    const message = document.getElementById("message");
+
+    // Show a message (type is "success" or "error")
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type;
+    }
+
+    // Update the balance on the screen
+    function updateBalance() {
+      balanceDisplay.textContent = balance.toFixed(2);
+      amountInput.value = ""; // clear the input box
+    }
+
+    // Read the amount the user typed
+    function getAmount() {
+      return parseFloat(amountInput.value);
+    }
+
+    // Called when Deposit is clicked
+    function deposit() {
+      const amount = getAmount();
+
+      // Check that the amount is valid
+      if (isNaN(amount) || amount <= 0) {
+        showMessage("Please enter an amount greater than 0.", "error");
+        return;
+      }
+
+      balance = balance + amount;
+      updateBalance();
+      showMessage("₹" + amount.toFixed(2) + " deposited successfully.", "success");
+    }
+
+    // Called when Withdraw is clicked
+    function withdraw() {
+      const amount = getAmount();
+
+      if (isNaN(amount) || amount <= 0) {
+        showMessage("Please enter an amount greater than 0.", "error");
+        return;
+      }
+
+      // You can't take out more money than you have
+      if (amount > balance) {
+        showMessage("Insufficient balance!", "error");
+        return;
+      }
+
+      balance = balance - amount;
+      updateBalance();
+      showMessage("₹" + amount.toFixed(2) + " withdrawn successfully.", "success");
+    }
+  </script>
+
+</body>
+</html>

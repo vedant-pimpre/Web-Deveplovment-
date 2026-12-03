@@ -1,0 +1,107 @@
+/* Reset: remove default spacing so we control everything */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Center the calculator on the page */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e8ecef;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* The calculator body */
+.calculator {
+  width: 320px;
+  padding: 20px;
+  background-color: #2b3036;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Display screen */
+.screen {
+  background-color: #1b1f23;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.previous {
+  color: #8b949e;
+  font-size: 16px;
+  min-height: 22px;
+}
+
+.current {
+  color: #ffffff;
+  font-size: 36px;
+  margin-top: 4px;
+}
+
+/* Buttons are laid out in a 4-column grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  padding: 18px 0;
+  font-size: 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: #444b53;
+  color: #ffffff;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background-color: #565e67;
+}
+
+/* Small "press" effect when clicking */
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Operator buttons (+ − × ÷ %) */
+.operator {
+  background-color: #e08a1e;
+}
+.operator:hover {
+  background-color: #f09a2e;
+}
+
+/* AC and DEL */
+.clear {
+  background-color: #6b3f3f;
+}
+.clear:hover {
+  background-color: #854c4c;
+}
+
+/* Equals button */
+.equals {
+  background-color: #2f9e6e;
+}
+.equals:hover {
+  background-color: #38b57f;
+}
+
+.zero {
+  grid-column: span 2;
+}
